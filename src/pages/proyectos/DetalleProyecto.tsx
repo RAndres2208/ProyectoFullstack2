@@ -1,5 +1,6 @@
 import { useAuth } from "react-oidc-context";
 import { Link, useParams } from "wouter";
+import { useAccessToken } from "../../auth/useAccessToken";
 import { PageLayout } from "../../components/page-layout/PageLayout";
 import {
   Aviso,
@@ -831,7 +832,7 @@ export function DetalleProyecto() {
   const params = useParams<{ id: string }>();
   const id = params.id ?? "";
   const auth = useAuth();
-  const accessToken = auth.user?.access_token;
+  const accessToken = useAccessToken();
   const { modoDemo, cambiarModoDemo, demoDisponible } = useModoDemo();
 
   const esRutaNumerica = /^\d+$/.test(id);

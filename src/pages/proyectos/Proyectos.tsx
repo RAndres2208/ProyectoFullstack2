@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useAuth } from "react-oidc-context";
 import { Link } from "wouter";
+import { useAccessToken } from "../../auth/useAccessToken";
 import { Menu } from "../../components/menu/Menu";
 import {
   Aviso,
@@ -246,7 +247,7 @@ function TarjetaProyecto({
 
 export function Proyectos() {
   const auth = useAuth();
-  const accessToken = auth.user?.access_token;
+  const accessToken = useAccessToken();
   const { modoDemo, cambiarModoDemo, demoDisponible } = useModoDemo();
 
   const [busqueda, setBusqueda] = useState("");

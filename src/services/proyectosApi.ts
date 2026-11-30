@@ -61,6 +61,16 @@ export function huellaToken(token: string): string {
   return `${token.length}-${hash}`;
 }
 
+/**
+ * Normaliza la URL base configurada en VITE_API_URL.
+ *
+ * El contrato documenta la base "sin barra final", pero una configuración
+ * con una o más barras finales no debe generar una ruta `//api/proyectos`.
+ */
+export function normalizarUrlBase(apiUrl: string): string {
+  return apiUrl.replace(/\/+$/, "");
+}
+
 function esObjeto(
   valor: unknown
 ): valor is Record<string, unknown> {
@@ -298,7 +308,7 @@ export async function obtenerProyectosApi(
     );
   }
 
-  const url = `${apiUrl.replace(/\/$/, "")}/api/proyectos`;
+  const url = `${normalizarUrlBase(apiUrl)}/api/proyectos`;
   const clave = `${url}::${huellaToken(accessToken)}`;
 
   if (!opciones.signal) {
