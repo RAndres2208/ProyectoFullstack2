@@ -50,10 +50,11 @@ export function Menu() {
   const [location] = useLocation();
   const [masAbierto, setMasAbierto] = useState(false);
   const { esModoDemo, limpiarRolDemo, rolDemo } = useDemoRole();
-  const { esDocente: esDocenteReal, esEstudiante: esEstudianteReal } = useRol();
+  const { esAdministrador: esAdministradorReal, esDocente: esDocenteReal, esEstudiante: esEstudianteReal } = useRol();
   const { activo: vistaPreviaActiva, rol: rolVistaPrevia, salir: salirVistaPrevia } = useVistaPrevia();
   const isDev = import.meta.env.DEV;
   
+  const esAdministrador = vistaPreviaActiva ? false : esAdministradorReal;
   const esDocente = vistaPreviaActiva ? rolVistaPrevia === "docente" : (esDocenteReal || rolDemo === "docente");
   const esEstudiante = vistaPreviaActiva ? rolVistaPrevia === "estudiante" : (esEstudianteReal || rolDemo === "estudiante");
 
@@ -118,6 +119,54 @@ export function Menu() {
             </ul>
           </div>
 
+          {esAdministrador && (
+            <div className={styles.group}>
+              <p className={styles.groupLabel}>Administrador</p>
+              <ul className={styles.links}>
+                <li>
+                  <Link
+                    href="/admin/estudiantes"
+                    className={`${styles.link} ${esRutaActiva(location, "/admin/estudiantes") ? styles.active : ""}`}
+                    aria-current={esRutaActiva(location, "/admin/estudiantes") ? "page" : undefined}
+                  >
+                    <span className={styles.icon}>👥</span>
+                    <span>Administrar estudiantes</span>
+                  </Link>
+                </li>
+                                <li>
+                  <Link
+                    href="/admin/asignaturas"
+                    className={`${styles.link} ${esRutaActiva(location, "/admin/asignaturas") ? styles.active : ""}`}
+                    aria-current={esRutaActiva(location, "/admin/asignaturas") ? "page" : undefined}
+                  >
+                    <span className={styles.icon}>📘</span>
+                    <span>Asignaturas</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/admin/periodos-academicos"
+                    className={`${styles.link} ${esRutaActiva(location, "/admin/periodos-academicos") ? styles.active : ""}`}
+                    aria-current={esRutaActiva(location, "/admin/periodos-academicos") ? "page" : undefined}
+                  >
+                    <span className={styles.icon}>📅</span>
+                    <span>Períodos académicos</span>
+                  </Link>
+                </li>
+<li>
+                  <Link
+                    href="/admin/solicitudes-calificaciones"
+                    className={`${styles.link} ${esRutaActiva(location, "/admin/solicitudes-calificaciones") ? styles.active : ""}`}
+                    aria-current={esRutaActiva(location, "/admin/solicitudes-calificaciones") ? "page" : undefined}
+                  >
+                    <span className={styles.icon}>📝</span>
+                    <span>Solicitudes calificaciones</span>
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          )}
+
           {esDocente && (
             <div className={styles.group}>
               <p className={styles.groupLabel}>Docente</p>
@@ -125,6 +174,8 @@ export function Menu() {
                 <li><Link href="/docente/dashboard" className={`${styles.link} ${esRutaActiva(location, "/docente/dashboard") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/docente/dashboard") ? "page" : undefined}><span className={styles.icon}>📊</span><span>Dashboard docente</span></Link></li>
                 <li><Link href="/docente/cursos" className={`${styles.link} ${esRutaActiva(location, "/docente/cursos") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/docente/cursos") ? "page" : undefined}><span className={styles.icon}>📚</span><span>Administrar cursos</span></Link></li>
                 <li><Link href="/docente/estudiantes" className={`${styles.link} ${esRutaActiva(location, "/docente/estudiantes") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/docente/estudiantes") ? "page" : undefined}><span className={styles.icon}>👥</span><span>Administrar estudiantes</span></Link></li>
+                <li><Link href="/docente/asignaturas" className={`${styles.link} ${esRutaActiva(location, "/docente/asignaturas") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/docente/asignaturas") ? "page" : undefined}><span className={styles.icon}>📘</span><span>Mis asignaturas</span></Link></li>
+                <li><Link href="/docente/solicitudes-calificaciones" className={`${styles.link} ${esRutaActiva(location, "/docente/solicitudes-calificaciones") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/docente/solicitudes-calificaciones") ? "page" : undefined}><span className={styles.icon}>📝</span><span>Solicitudes notas</span></Link></li>
                 <li><Link href="/docente/asistencia" className={`${styles.link} ${esRutaActiva(location, "/docente/asistencia") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/docente/asistencia") ? "page" : undefined}><span className={styles.icon}>✓</span><span>Gestionar asistencia</span></Link></li>
               </ul>
             </div>
@@ -136,6 +187,7 @@ export function Menu() {
               <ul className={styles.links}>
                 <li><Link href="/estudiante/dashboard" className={`${styles.link} ${esRutaActiva(location, "/estudiante/dashboard") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/estudiante/dashboard") ? "page" : undefined}><span className={styles.icon}>🏠</span><span>Mi inicio</span></Link></li>
                 <li><Link href="/estudiante/mis-cursos" className={`${styles.link} ${esRutaActiva(location, "/estudiante/mis-cursos") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/estudiante/mis-cursos") ? "page" : undefined}><span className={styles.icon}>📚</span><span>Mis cursos</span></Link></li>
+                <li><Link href="/estudiante/mis-calificaciones" className={`${styles.link} ${esRutaActiva(location, "/estudiante/mis-calificaciones") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/estudiante/mis-calificaciones") ? "page" : undefined}><span className={styles.icon}>🧾</span><span>Mis calificaciones</span></Link></li>
                 <li><Link href="/estudiante/mi-asistencia" className={`${styles.link} ${esRutaActiva(location, "/estudiante/mi-asistencia") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/estudiante/mi-asistencia") ? "page" : undefined}><span className={styles.icon}>✓</span><span>Mi asistencia</span></Link></li>
                 <li><Link href="/estudiante/perfil" className={`${styles.link} ${esRutaActiva(location, "/estudiante/perfil") ? styles.active : ""}`} aria-current={esRutaActiva(location, "/estudiante/perfil") ? "page" : undefined}><span className={styles.icon}>👤</span><span>Mi perfil</span></Link></li>
               </ul>
@@ -153,7 +205,7 @@ export function Menu() {
         </nav>
 
         <div className={styles.sidebarFooter}>
-          <strong>{esDocente ? "Docente · Coordinador" : esEstudiante ? "Estudiante" : "Usuario"}</strong>
+          <strong>{esAdministrador ? "Administrador" : esDocente ? "Docente · Coordinador" : esEstudiante ? "Estudiante" : "Usuario"}</strong>
           <span>Duoc UC · SyncPass</span>
           {(isDev || import.meta.env.VITE_ENABLE_VISTA_PREVIA === "true") && (
             <Link href="/vista-previa" style={{ display: "block", marginTop: "0.5rem", color: "#fff", textDecoration: "underline", fontSize: "0.75rem" }}>
